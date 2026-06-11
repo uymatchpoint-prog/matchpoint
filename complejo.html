@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matchpoint — Registro de complejos deportivos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#2D6A4F;--green-lt:#40916C;--green-bg:#D8F3DC;
+  --yellow:#E8C547;--yellow-dk:#B5962A;
+  --off-white:#F8F7F4;--gray-100:#EFEFEC;
+  --gray-400:#888780;--ink:#1A1A1A;
+}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--ink);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px 48px;-webkit-font-smoothing:antialiased;}
+
+/* NAV */
+nav{width:100%;max-width:560px;display:flex;align-items:center;
+  justify-content:space-between;margin-bottom:24px;}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;
+  color:var(--green);text-decoration:none;letter-spacing:-0.5px;}
+.logo span{color:var(--yellow-dk);}
+.nav-link{font-size:13px;color:var(--gray-400);text-decoration:none;}
+.nav-link:hover{color:var(--ink);}
+
+/* CARD */
+.card{background:#fff;border-radius:16px;border:1px solid var(--gray-100);
+  width:100%;max-width:560px;overflow:hidden;}
+.card-header{background:var(--ink);padding:28px 32px 24px;}
+.card-header .tag{font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--yellow);margin-bottom:10px;display:block;}
+.card-header h1{font-family:'Space Grotesk',sans-serif;font-size:20px;
+  font-weight:700;color:#fff;letter-spacing:-0.5px;margin-bottom:6px;}
+.card-header p{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5;}
+.card-body{padding:28px 32px 32px;}
+
+/* SECCIONES */
+.section-label{font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--green);margin:24px 0 14px;
+  display:flex;align-items:center;gap:8px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--gray-100);}
+.section-label:first-child{margin-top:0;}
+
+/* CAMPOS */
+.field{margin-bottom:16px;}
+label.field-label{display:block;font-size:12px;font-weight:500;
+  color:var(--gray-400);letter-spacing:.04em;text-transform:uppercase;
+  margin-bottom:6px;}
+input[type="text"],input[type="tel"],input[type="email"],
+input[type="url"],input[type="number"],select,textarea{
+  width:100%;font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);
+  background:#fff;border:1.5px solid var(--gray-100);border-radius:8px;
+  padding:12px 14px;outline:none;transition:border-color .15s;
+  -webkit-appearance:none;}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:36px;cursor:pointer;appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--green);}
+.field-row{display:flex;gap:12px;}
+.field-row .field{flex:1;margin-bottom:0;}
+.field-hint{font-size:11px;color:var(--gray-400);margin-top:4px;line-height:1.4;}
+
+/* CANCHAS DINAMICAS */
+.cancha-block{background:var(--off-white);border:1px solid var(--gray-100);
+  border-radius:10px;padding:14px 16px;margin-bottom:10px;position:relative;}
+.cancha-num{font-size:11px;font-weight:600;color:var(--green);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.btn-remove{position:absolute;top:12px;right:12px;background:none;border:none;
+  cursor:pointer;font-size:16px;color:var(--gray-400);line-height:1;padding:2px;}
+.btn-remove:hover{color:#E24B4A;}
+.btn-add-cancha{width:100%;font-family:'Inter',sans-serif;font-size:13px;
+  font-weight:500;color:var(--green);background:var(--green-bg);
+  border:1.5px dashed var(--green);border-radius:8px;
+  padding:10px;cursor:pointer;transition:all .15s;margin-bottom:4px;}
+.btn-add-cancha:hover{background:#c4edd0;}
+
+/* CHECKBOXES FACILIDADES */
+.checks-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.check-item label{display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--ink);cursor:pointer;
+  padding:8px 12px;border-radius:8px;border:1.5px solid var(--gray-100);
+  transition:all .15s;line-height:1.3;}
+.check-item input[type="checkbox"]{accent-color:var(--green);
+  width:15px;height:15px;flex-shrink:0;}
+.check-item label:has(input:checked){background:var(--green-bg);
+  border-color:var(--green);color:var(--green);font-weight:500;}
+
+/* HORARIO */
+.horario-row{display:grid;grid-template-columns:1fr 80px 80px;gap:8px;
+  align-items:end;margin-bottom:8px;}
+.horario-row .field{margin-bottom:0;}
+
+/* REQUERIDO */
+.required{color:#E24B4A;}
+
+/* AVISO RESPONSABLE */
+.aviso-box{background:#FEF9E7;border:1px solid #F5CBA7;border-radius:10px;
+  padding:14px 16px;margin-bottom:20px;font-size:13px;
+  color:#7D6608;line-height:1.5;display:flex;gap:10px;}
+.aviso-box .icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+
+/* SUBMIT */
+.btn-submit{width:100%;font-family:'Space Grotesk',sans-serif;font-size:16px;
+  font-weight:700;background:var(--yellow);color:var(--ink);border:none;
+  border-radius:10px;padding:15px;cursor:pointer;letter-spacing:-0.3px;
+  transition:background .15s;margin-top:8px;}
+.btn-submit:hover{background:#f0ce50;}
+.footer-note{font-size:12px;color:var(--gray-400);text-align:center;
+  margin-top:12px;line-height:1.5;}
+.required-note{font-size:11px;color:var(--gray-400);margin-bottom:20px;}
+
+/* SUCCESS */
+.success-wrap{display:none;text-align:center;padding:48px 32px;}
+.success-wrap .icon-big{width:64px;height:64px;border-radius:50%;
+  background:var(--green-bg);display:flex;align-items:center;
+  justify-content:center;margin:0 auto 20px;font-size:28px;}
+.success-wrap h2{font-family:'Space Grotesk',sans-serif;font-size:22px;
+  font-weight:700;color:var(--green);margin-bottom:10px;letter-spacing:-0.5px;}
+.success-wrap p{font-size:14px;color:var(--gray-400);line-height:1.6;}
+
+@media(max-width:480px){
+  .card-body{padding:20px;}
+  .checks-grid{grid-template-columns:1fr;}
+  .horario-row{grid-template-columns:1fr 1fr;gap:6px;}
+  .field-row{flex-direction:column;gap:0;}
+  .field-row .field{margin-bottom:16px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">match<span>point</span></a>
+  <a href="index.html" class="nav-link">Soy jugador &rarr;</a>
+</nav>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag">Para complejos deportivos</span>
+    <h1>Registra tu complejo</h1>
+    <p>Conecta tu complejo con jugadores de la zona que buscan canchas. Gratis y sin comisiones.</p>
+  </div>
+
+  <form class="card-body" id="form-body"
+        name="registro-complejos"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field">
+
+    <input type="hidden" name="form-name" value="registro-complejos">
+    <p style="display:none"><label>No completar: <input name="bot-field"></label></p>
+
+    <p class="required-note">Los campos marcados con <span class="required">*</span> son obligatorios.</p>
+
+    <!-- DATOS DEL COMPLEJO -->
+    <div class="section-label">Datos del complejo</div>
+
+    <div class="field">
+      <label class="field-label">Nombre del complejo <span class="required">*</span></label>
+      <input type="text" name="nombre_complejo" placeholder="Ej: Club Atletico Pocitos" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Direccion completa <span class="required">*</span></label>
+      <input type="text" name="direccion" placeholder="Calle, numero, ciudad" required>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Ciudad <span class="required">*</span></label>
+        <select name="ciudad" required>
+          <option value="" disabled selected>Elegir...</option>
+          <option>Montevideo</option>
+          <option>Buenos Aires</option>
+          <option>Rosario</option>
+          <option>Cordoba</option>
+          <option>Santiago de Chile</option>
+          <option>Madrid</option>
+          <option>Barcelona</option>
+          <option>Otra</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Barrio / Zona</label>
+        <input type="text" name="barrio" placeholder="Ej: Pocitos">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Telefono del complejo <span class="required">*</span></label>
+        <input type="tel" name="telefono_complejo" placeholder="+598 2 000 0000" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Sitio web o Instagram</label>
+        <input type="text" name="web_social" placeholder="www.complejo.com o @complejo">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Descripcion breve</label>
+      <textarea name="descripcion" rows="2"
+        placeholder="Ej: Complejo privado con 6 canchas de padel y 4 de tenis, abierto todo el ano..."></textarea>
+    </div>
+
+    <!-- DEPORTES Y CANCHAS -->
+    <div class="section-label">Deportes y canchas</div>
+
+    <div id="canchas-container">
+      <!-- Las canchas se agregan dinamicamente -->
+    </div>
+    <button type="button" class="btn-add-cancha" onclick="agregarCancha()">
+      + Agregar deporte / tipo de cancha
+    </button>
+    <p class="field-hint" style="margin-bottom:16px;">Agrega una entrada por cada deporte o tipo de cancha que ofreces.</p>
+
+    <!-- FACILIDADES -->
+    <div class="section-label">Facilidades disponibles</div>
+
+    <div class="checks-grid">
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Vestuarios"> Vestuarios</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Duchas"> Duchas</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Bar / Cafeteria"> Bar / Cafeteria</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Restaurante"> Restaurante</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Gimnasio"> Gimnasio</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Pileta / Piscina"> Pileta / Piscina</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Estacionamiento"> Estacionamiento</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Wifi"> Wifi</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Iluminacion nocturna"> Iluminacion nocturna</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Alquiler de equipos"> Alquiler de equipos</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Clases / Profesores"> Clases / Profesores</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Tienda deportiva"> Tienda deportiva</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Sala de reuniones"> Sala de reuniones</label></div>
+      <div class="check-item"><label><input type="checkbox" name="facilidad" value="Acceso para discapacitados"> Acceso para discapacitados</label></div>
+    </div>
+
+    <div class="field" style="margin-top:14px;">
+      <label class="field-label">Otras facilidades</label>
+      <input type="text" name="otras_facilidades" placeholder="Ej: Guarderia, sauna, area de relax...">
+    </div>
+
+    <!-- HORARIOS -->
+    <div class="section-label">Horario de apertura</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Lunes a viernes</label>
+        <input type="text" name="horario_semana" placeholder="Ej: 7:00 a 23:00">
+      </div>
+      <div class="field">
+        <label class="field-label">Fines de semana</label>
+        <input type="text" name="horario_finde" placeholder="Ej: 8:00 a 22:00">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Acepta reservas online</label>
+      <select name="reservas_online">
+        <option value="" disabled selected>Seleccionar...</option>
+        <option value="Si, sistema propio">Si, tenemos sistema propio</option>
+        <option value="Si, por WhatsApp">Si, por WhatsApp</option>
+        <option value="Si, por telefono">Si, por telefono</option>
+        <option value="No por ahora">No por ahora</option>
+      </select>
+    </div>
+
+    <!-- DATOS DEL RESPONSABLE -->
+    <div class="section-label">Datos del responsable</div>
+
+    <div class="aviso-box">
+      <span class="icon">!</span>
+      <span>Estos datos son para uso interno del equipo de Matchpoint. Solo nos comunicamos con el responsable para verificar el complejo y coordinar la integracion. No se publican.</span>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Nombre y apellido <span class="required">*</span></label>
+        <input type="text" name="responsable_nombre" placeholder="Tu nombre completo" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="field-label">Cargo / Rol <span class="required">*</span></label>
+        <select name="responsable_cargo" required>
+          <option value="" disabled selected>Elegir...</option>
+          <option>Propietario</option>
+          <option>Gerente</option>
+          <option>Encargado</option>
+          <option>Administrador</option>
+          <option>Marketing</option>
+          <option>Otro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">WhatsApp personal <span class="required">*</span></label>
+        <input type="tel" name="responsable_whatsapp" placeholder="+598 99 000 000" required autocomplete="tel">
+      </div>
+      <div class="field">
+        <label class="field-label">Email personal <span class="required">*</span></label>
+        <input type="email" name="responsable_email" placeholder="tu@email.com" required autocomplete="email">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Mejor momento para contactarte</label>
+      <select name="mejor_horario_contacto">
+        <option value="" disabled selected>Seleccionar...</option>
+        <option>Manana (8-12h)</option>
+        <option>Mediodia (12-15h)</option>
+        <option>Tarde (15-19h)</option>
+        <option>Cualquier momento</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Algo mas que quieras contarnos</label>
+      <textarea name="notas" rows="2"
+        placeholder="Ej: Tenemos convenios con clubes, buscamos aumentar ocupacion en horarios bajos..."></textarea>
+    </div>
+
+    <button class="btn-submit" type="submit">Registrar mi complejo</button>
+    <p class="footer-note">Te contactamos en menos de 48 horas para coordinar la integracion.</p>
+
+  </form>
+
+  <div class="success-wrap" id="success-box">
+    <div class="icon-big">+</div>
+    <h2>Complejo registrado</h2>
+    <p>Gracias. Nos comunicamos con vos en menos de 48 horas por WhatsApp o email para coordinar la integracion de tu complejo en Matchpoint.<br><br>
+    Si tenes alguna consulta urgente escribinos directamente.</p>
+  </div>
+</div>
+
+<script>
+let canchaCount = 0;
+
+function agregarCancha() {
+  canchaCount++;
+  const container = document.getElementById('canchas-container');
+  const div = document.createElement('div');
+  div.className = 'cancha-block';
+  div.id = 'cancha-' + canchaCount;
+  const n = canchaCount;
+  div.innerHTML = `
+    <div class="cancha-num">Deporte / cancha ${n}</div>
+    ${n > 1 ? '<button type="button" class="btn-remove" onclick="quitarCancha(' + n + ')" title="Eliminar">&times;</button>' : ''}
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Deporte <span class="required">*</span></label>
+        <select name="cancha_deporte_${n}">
+          <option value="" disabled selected>Elegir...</option>
+          <option>Padel</option>
+          <option>Tenis</option>
+          <option>Squash</option>
+          <option>Pickleball</option>
+          <option>Futbol</option>
+          <option>Basquetbol</option>
+          <option>Voley</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Cantidad de canchas</label>
+        <input type="number" name="cancha_cantidad_${n}" min="1" max="50" placeholder="Ej: 4">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Superficie</label>
+        <select name="cancha_superficie_${n}">
+          <option value="" disabled selected>Elegir...</option>
+          <option>Cesped sintetico</option>
+          <option>Polvo de ladrillo</option>
+          <option>Cemento / Duro</option>
+          <option>Madera</option>
+          <option>Cristal (padel)</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Techo</label>
+        <select name="cancha_techo_${n}">
+          <option value="" disabled selected>Elegir...</option>
+          <option>Al aire libre</option>
+          <option>Techada</option>
+          <option>Mixto</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Precio aprox. por hora</label>
+        <input type="text" name="cancha_precio_${n}" placeholder="Ej: $2.000 – $3.000">
+      </div>
+      <div class="field">
+        <label class="field-label">Iluminacion nocturna</label>
+        <select name="cancha_luz_${n}">
+          <option value="" disabled selected>Elegir...</option>
+          <option value="Si">Si</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+    </div>
+  `;
+  container.appendChild(div);
+}
+
+function quitarCancha(n) {
+  const el = document.getElementById('cancha-' + n);
+  if (el) el.remove();
+}
+
+// Agregar la primera cancha al cargar
+agregarCancha();
+</script>
+</body>
+</html>

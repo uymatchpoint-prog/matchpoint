@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matchpoint — Registro de jugadores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#2D6A4F;--green-lt:#40916C;--green-bg:#D8F3DC;
+  --yellow:#E8C547;--off-white:#F8F7F4;
+  --gray-100:#EFEFEC;--gray-400:#888780;--ink:#1A1A1A;
+}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--ink);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;-webkit-font-smoothing:antialiased;}
+.card{background:#fff;border-radius:16px;border:1px solid var(--gray-100);
+  width:100%;max-width:480px;overflow:hidden;}
+.card-header{background:var(--green);padding:28px 32px 24px;}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;
+  color:#fff;letter-spacing:-0.5px;margin-bottom:10px;}
+.logo span{color:var(--yellow);}
+.card-header h1{font-family:'Space Grotesk',sans-serif;font-size:18px;
+  font-weight:700;color:#fff;letter-spacing:-0.5px;margin-bottom:4px;}
+.card-header p{font-size:13px;color:rgba(255,255,255,0.72);line-height:1.5;}
+.card-body{padding:28px 32px 32px;}
+.field{margin-bottom:18px;}
+label{display:block;font-size:12px;font-weight:500;color:var(--gray-400);
+  letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+input[type="text"],input[type="tel"],input[type="email"],select,textarea{
+  width:100%;font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);
+  background:#fff;border:1.5px solid var(--gray-100);border-radius:8px;
+  padding:12px 14px;outline:none;transition:border-color .15s;}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:36px;cursor:pointer;appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--green);}
+.field-row{display:flex;gap:12px;}
+.field-row .field{flex:1;margin-bottom:0;}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;}
+.checks label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;
+  color:var(--ink);padding:7px 14px;border-radius:20px;
+  border:1.5px solid var(--gray-100);cursor:pointer;transition:all .15s;
+  display:inline-flex;align-items:center;gap:6px;}
+.checks input[type="checkbox"]{accent-color:var(--green);width:14px;height:14px;}
+.checks label:has(input:checked){background:var(--green-bg);
+  border-color:var(--green);color:var(--green);font-weight:500;}
+.nivel-labels{display:flex;justify-content:space-between;
+  font-size:11px;color:var(--gray-400);margin-top:4px;}
+input[type="range"]{width:100%;accent-color:var(--green);
+  border:none;padding:0;margin-top:6px;}
+.divider{height:1px;background:var(--gray-100);margin:20px 0;}
+.btn-submit{width:100%;font-family:'Space Grotesk',sans-serif;font-size:16px;
+  font-weight:700;background:var(--yellow);color:var(--ink);border:none;
+  border-radius:10px;padding:15px;cursor:pointer;
+  transition:background .15s;letter-spacing:-0.3px;margin-top:4px;}
+.btn-submit:hover{background:#f0ce50;}
+.footer-note{font-size:12px;color:var(--gray-400);text-align:center;
+  margin-top:14px;line-height:1.5;}
+.required{color:#E24B4A;}
+.nivel-val{font-weight:500;color:var(--green);}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">
+    <div class="logo">match<span>point</span></div>
+    <h1>Registrate como jugador</h1>
+    <p>Tarda 2 minutos. Te avisamos cuando la app este disponible en tu ciudad.</p>
+  </div>
+
+  <form class="card-body"
+        name="registro-jugadores"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field">
+
+    <input type="hidden" name="form-name" value="registro-jugadores">
+    <p style="display:none"><label>No completar: <input name="bot-field"></label></p>
+
+    <div class="field">
+      <label>Nombre completo <span class="required">*</span></label>
+      <input type="text" name="nombre" placeholder="Tu nombre y apellido" required autocomplete="name">
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>WhatsApp <span class="required">*</span></label>
+        <input type="tel" name="whatsapp" placeholder="+598 99 000 000" required autocomplete="tel">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="tu@email.com" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Ciudad <span class="required">*</span></label>
+        <select name="ciudad" required>
+          <option value="" disabled selected>Elegir...</option>
+          <option>Montevideo</option>
+          <option>Buenos Aires</option>
+          <option>Rosario</option>
+          <option>Cordoba</option>
+          <option>Santiago de Chile</option>
+          <option>Madrid</option>
+          <option>Barcelona</option>
+          <option>Otra</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Barrio / Zona</label>
+        <input type="text" name="barrio" placeholder="Ej: Pocitos">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>Deporte(s) que jugas <span class="required">*</span></label>
+      <div class="checks">
+        <label><input type="checkbox" name="deporte" value="Padel"> Padel</label>
+        <label><input type="checkbox" name="deporte" value="Tenis"> Tenis</label>
+        <label><input type="checkbox" name="deporte" value="Squash"> Squash</label>
+        <label><input type="checkbox" name="deporte" value="Pickleball"> Pickleball</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Tu nivel <span class="required">*</span>
+        &nbsp;<span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:#888">
+        (1 = principiante &nbsp;·&nbsp; 10 = competitivo)</span>
+      </label>
+      <input type="range" name="nivel" min="1" max="10" value="5"
+             oninput="document.getElementById('nivel-num').textContent=this.value">
+      <div class="nivel-labels">
+        <span>1 Principiante</span>
+        <span id="nivel-num" class="nivel-val">5</span>
+        <span>10 Competitivo</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Disponibilidad habitual <span class="required">*</span></label>
+      <div class="checks">
+        <label><input type="checkbox" name="disponibilidad" value="Manana entre semana"> Manana entre semana</label>
+        <label><input type="checkbox" name="disponibilidad" value="Tarde entre semana"> Tarde entre semana</label>
+        <label><input type="checkbox" name="disponibilidad" value="Noche entre semana"> Noche entre semana</label>
+        <label><input type="checkbox" name="disponibilidad" value="Fines de semana"> Fines de semana</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Algo mas que quieras contarnos</label>
+      <textarea name="notas" rows="2"
+        placeholder="Ej: juego dobles principalmente, tengo cancha fija los miercoles..."></textarea>
+    </div>
+
+    <button class="btn-submit" type="submit">Quiero anotarme</button>
+    <p class="footer-note">Solo te contactamos para coordinarte partidos. Sin spam, prometido.</p>
+
+  </form>
+</div>
+
+<p style="text-align:center;margin-top:20px;font-size:13px;color:#888780;font-family:'Inter',sans-serif;">
+  Gestionas un complejo deportivo?
+  <a href="complejo.html" style="color:#2D6A4F;font-weight:500;text-decoration:none;">Registra tu complejo &rarr;</a>
+</p>
+
+</body>
+</html>
